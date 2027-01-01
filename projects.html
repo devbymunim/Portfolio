@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="glass">
+<head>
+  <meta charset="utf-8">
+  <title>Projects | M Nasrullah Munim (devbymunim)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Explore hardware prototypes, Arduino IoT builds, interactive educational web apps, and landing pages by M Nasrullah Munim (devbymunim).">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#DDE8F2" id="metaThemeColor">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('th');
+        if (t === 'light' || t === 'dark' || t === 'glass') {
+          document.documentElement.setAttribute('data-theme', t);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'glass');
+        }
+        var l = localStorage.getItem('lang');
+        if (l === 'bn') document.documentElement.lang = 'bn';
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'glass');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body id="top" data-page="projects">
+  <a class="skip-link" href="#main-content" data-i18n="skip_main">Skip to main content</a>
+  <div class="glass-backdrop" aria-hidden="true">
+    <span class="glass-orb o1"></span>
+    <span class="glass-orb o2"></span>
+    <span class="glass-orb o3"></span>
+  </div>
+  <div id="bar" aria-hidden="true"></div>
+
+  <nav class="fn" id="nav" aria-label="Primary navigation">
+    <a class="br" href="index.html">devbymunim</a>
+    <ul>
+      <li class="ind" id="ind" aria-hidden="true"></li>
+      <li><a href="index.html#about" data-i18n="nav_about">About</a></li>
+      <li><a href="index.html#skills" data-i18n="nav_skills">Skills</a></li>
+      <li><a href="index.html#experience" data-i18n="nav_exp">Experience</a></li>
+      <li><a href="projects.html" aria-current="page" data-i18n="nav_proj">Projects</a></li>
+      <li><a href="index.html#contact" data-i18n="nav_contact">Contact</a></li>
+    </ul>
+
+    <div class="theme-seg" role="group" aria-label="Theme mode">
+      <button class="tbtn" type="button" data-set-theme="glass" aria-pressed="true" title="Liquid Glass mode" aria-label="Liquid Glass mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 6.2L20.5 12l-6.3 2.8L12 21l-2.2-6.2L3.5 12l6.3-2.8L12 3z"/></svg>
+        <span class="tlbl" data-i18n="th_glass">Glass</span>
+      </button>
+      <button class="tbtn" type="button" data-set-theme="light" aria-pressed="false" title="Light mode" aria-label="Light mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="tlbl" data-i18n="th_light">Light</span>
+      </button>
+      <button class="tbtn" type="button" data-set-theme="dark" aria-pressed="false" title="Dark mode" aria-label="Dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+        <span class="tlbl" data-i18n="th_dark">Dark</span>
+      </button>
+    </div>
+
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language to Bangla">বাংলা</button>
+    <button class="nb" id="soundBtn" type="button" aria-label="Toggle sound effects" title="Sound effects" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="wv" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="mx" d="m16 9 5 6M21 9l-5 6"/></svg>
+    </button>
+    <button class="nb" id="boltToggleBtn" type="button" aria-label="Toggle Bolt mascot" title="Toggle Bolt mascot" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 21v-3M15 21v-3"/></svg>
+    </button>
+    <button class="mb" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </nav>
+
+  <main id="main-content">
+    <header class="page-hero">
+      <div class="wrap">
+        <a class="crumb" href="index.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          <span data-i18n="back_home">Back to Home</span>
+        </a>
+        <div class="eyebrow" data-i18n="proj_page_ey">Projects Archive</div>
+        <h1 data-i18n="proj_page_h">All Projects &amp; Live Demos</h1>
+        <p class="lede" data-i18n="proj_lede">Hardware prototypes, interactive learning tools, and live web pages. Expand any card to explore details and demos.</p>
+      </div>
+    </header>
+
+    <section class="band" id="projects-catalog">
+      <div class="wrap">
+        <div class="proj-toolbar">
+          <div class="filter-pills" role="group" aria-label="Filter projects by category">
+            <button class="fpill" type="button" data-filter="all" aria-pressed="true" data-i18n="pf_all">All</button>
+            <button class="fpill" type="button" data-filter="iot" aria-pressed="false" data-i18n="pf_iot">IoT &amp; Robotics</button>
+            <button class="fpill" type="button" data-filter="web" aria-pressed="false" data-i18n="pf_web">Web Apps</button>
+            <button class="fpill" type="button" data-filter="landing" aria-pressed="false" data-i18n="pf_landing">Landing Pages</button>
+          </div>
+          <label class="proj-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="projSearch" placeholder="Search projects..." aria-label="Search projects">
+          </label>
+        </div>
+
+        <!-- Add future projects by copying any <article class="pr" data-cat="..."> card below -->
+        <div class="proj" id="projGrid">
+          <article class="pr" id="project-smart-blind-stick" data-cat="iot">
+            <button class="pshare" type="button" data-share="#project-smart-blind-stick" data-tip="Copied!" aria-label="Copy share link for Smart Blind Stick" title="Copy project link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+            <button class="ph" type="button" aria-expanded="false">
+              <div class="ph-top">
+                <div class="ph-left">
+                  <span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 43 26 12"/><path d="M26 12c1.5-3 6-3.5 8-.5"/><path class="w1" d="M33 28a8 8 0 0 1 0 9"/><path class="w2" d="M39 24a14 14 0 0 1 0 17"/></svg></span>
+                  <span class="cat" data-i18n="p1_cat">IoT · Assistive Tech</span>
+                </div>
+                <span class="pl-wrap"><span class="pl-lbl" data-open-lbl="Close" data-close-lbl="Details">Details</span><span class="pl" aria-hidden="true"></span></span>
+              </div>
+              <div class="tx">
+                <h3 data-i18n="p1_t">Smart Blind Stick</h3>
+                <p data-i18n="p1_p">An Arduino cane that detects obstacles and water for visually impaired users with live audio and vibration alerts.</p>
+              </div>
+              <div class="ptags"><span>Arduino UNO</span><span data-i18n="pt_ultra">Ultrasonic</span><span data-i18n="pt_water">Water Sensor</span><span>Embedded C++</span></div>
+            </button>
+            <div class="pd"><div>
+              <div class="pi">
+                <p data-i18n="p1_d">Helps visually impaired people move more safely. Ultrasonic sensors detect obstacles at different heights, and a water sensor spots water on the road. Alerts come as sound and vibration.</p>
+                <ul class="f">
+                  <li data-i18n="p1_b1">Multi-level obstacle detection</li>
+                  <li data-i18n="p1_b2">Water detection on the road</li>
+                  <li data-i18n="p1_b3">Audio and vibration alerts</li>
+                  <li data-i18n="p1_b4">Emergency help-request mechanism</li>
+                </ul>
+                <div class="vs" id="stick">
+                  <div class="vh"><b data-i18n="vs_h">Virtual Smart Stick</b><span data-i18n="vs_s">Live visual: the closer the obstacle, the faster the beeps. Turn on sound (speaker icon in the menu) to hear it.</span></div>
+                  <svg viewBox="0 0 640 170" role="img" aria-label="Person with a smart cane sending a sensor signal to an obstacle"><line class="gl" x1="10" y1="146" x2="630" y2="146"/><ellipse class="wt" cx="330" cy="147" rx="46" ry="4"/><g class="pp"><circle cx="40" cy="58" r="11"/><path d="M40 70v42M40 112l-12 34M40 112l12 34M40 80l24 12"/></g><line class="cn" x1="64" y1="92" x2="96" y2="146"/><rect class="sn" x="62" y="86" width="22" height="14" rx="4"/><circle id="led" cx="73" cy="74" r="6"/><g class="vb" id="vb"><path d="M54 84q-6 6 0 12M48 80q-10 11 0 20"/></g><line id="ec" x1="86" y1="93" x2="300" y2="93"/><g id="ob"><rect x="0" y="78" width="30" height="68" rx="6"/></g></svg>
+                  <div class="rw"><input id="sd" type="range" min="10" max="200" value="150" aria-label="Obstacle distance in centimetres"><span class="chip" id="st">Clear</span><span class="rd" id="rd" aria-live="off"></span></div>
+                </div>
+                <div class="tech" data-i18n="p1_tech">Stack: Arduino UNO R3, ultrasonic sensors, water sensor, buzzer, vibration motor, embedded C/C++</div>
+              </div>
+            </div></div>
+          </article>
+
+          <article class="pr" id="project-fire-fighting-robo-car" data-cat="iot">
+            <button class="pshare" type="button" data-share="#project-fire-fighting-robo-car" data-tip="Copied!" aria-label="Copy share link for Fire Fighting Robo Car" title="Copy project link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+            <button class="ph" type="button" aria-expanded="false">
+              <div class="ph-top">
+                <div class="ph-left">
+                  <span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="fl" d="M24 5c1 7 11 11 11 22a11 11 0 0 1-22 0c0-5 3-8 5-10 .5 4 2 6 4 6-2-6-1-12 2-18Z"/><path class="fl" style="animation-delay:.4s" d="M24 41a5 5 0 0 1-5-5c0-3 3-5 5-8 2 3 5 5 5 8a5 5 0 0 1-5 5Z"/></svg></span>
+                  <span class="cat" data-i18n="p2_cat">Robotics · Automation</span>
+                </div>
+                <span class="pl-wrap"><span class="pl-lbl" data-open-lbl="Close" data-close-lbl="Details">Details</span><span class="pl" aria-hidden="true"></span></span>
+              </div>
+              <div class="tx">
+                <h3 data-i18n="p2_t">Fire Fighting Robo Car</h3>
+                <p data-i18n="p2_p">An autonomous robot car that detects a flame, navigates toward it, and extinguishes it using an onboard pump.</p>
+              </div>
+              <div class="ptags"><span>Arduino</span><span data-i18n="pt_flame">Flame Sensor</span><span data-i18n="pt_pump">Water Pump</span><span data-i18n="pt_robo">Robotics</span></div>
+            </button>
+            <div class="pd"><div>
+              <div class="pi">
+                <p data-i18n="p2_d">An autonomous vehicle that detects fire, drives toward it and extinguishes it with an onboard water system. It shows how sensors, automation and embedded systems work together.</p>
+                <ul class="f">
+                  <li data-i18n="p2_b1">Fire detection</li>
+                  <li data-i18n="p2_b2">Autonomous movement toward the fire</li>
+                  <li data-i18n="p2_b3">Automated extinguishing</li>
+                  <li data-i18n="p2_b4">Sensor-based control</li>
+                </ul>
+                <div class="vs fv" id="fire">
+                  <div class="vh"><b data-i18n="vf_h">Fire Fighting Robo Car</b><span data-i18n="vf_s">Live visual: the car spots the flame, drives to it and sprays water until it is out.</span></div>
+                  <svg viewBox="0 0 640 190" role="img" aria-label="Robot car driving to a fire and putting it out with water"><line class="gl" x1="10" y1="152" x2="630" y2="152"/><rect class="bx" x="410" y="130" width="60" height="22" rx="3"/><g transform="translate(440 130)"><g class="fire"><g class="fw"><path class="f1" d="M0-92c4 22 30 36 30 62a30 30 0 0 1-60 0c0-14 8-22 14-32 1 10 6 16 11 16-6-18-4-34 5-46Z"/><path class="f2" d="M0-52c3 10 14 16 14 28a14 14 0 0 1-28 0c0-8 4-12 8-16 1 5 3 8 6 8-3-8-1-14 0-20Z"/></g></g><g class="sm"><circle cx="-6" cy="-70" r="9"/><circle cx="8" cy="-70" r="12" style="animation-delay:.5s"/></g></g><g class="car" id="fcar"><rect class="cb" x="30" y="112" width="84" height="26" rx="8"/><rect class="tk" x="34" y="96" width="26" height="16" rx="3"/><rect class="ar" x="66" y="100" width="30" height="12" rx="2"/><path class="pp2" d="M60 98V90h58"/><circle class="fs" cx="118" cy="124" r="6"/><g class="sp"><circle class="dr" cx="120" cy="90" r="3"/><circle class="dr" cx="120" cy="90" r="3" style="animation-delay:.2s"/><circle class="dr" cx="120" cy="90" r="3" style="animation-delay:.4s"/></g><g transform="translate(50 141)"><g class="wh"><circle r="11"/><path d="M-9 0h18M0-9v18"/></g></g><g transform="translate(98 141)"><g class="wh"><circle r="11"/><path d="M-9 0h18M0-9v18"/></g></g></g></svg>
+                  <div class="rw"><span class="chip" id="fst">Scanning</span><span class="rd" data-i18n="vf_flow">Flame sensor → drive → water pump</span></div>
+                </div>
+                <div class="tech" data-i18n="p2_tech">Stack: Arduino, robotics, sensors, automation, electronics</div>
+              </div>
+            </div></div>
+          </article>
+
+          <article class="pr" id="project-practice-your-ict" data-cat="web">
+            <button class="pshare" type="button" data-share="#project-practice-your-ict" data-tip="Copied!" aria-label="Copy share link for Practice Your ICT" title="Copy project link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+            <button class="ph" type="button" aria-expanded="false">
+              <div class="ph-top">
+                <div class="ph-left">
+                  <span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="bk1" d="m15 14-10 10 10 10"/><path class="bk2" d="m33 14 10 10-10 10"/><path d="m27 11-6 26"/></svg></span>
+                  <span class="cat" data-i18n="p3_cat">Web App · Education</span>
+                </div>
+                <span class="pl-wrap"><span class="pl-lbl" data-open-lbl="Close" data-close-lbl="Details">Details</span><span class="pl" aria-hidden="true"></span></span>
+              </div>
+              <div class="tx">
+                <h3 data-i18n="p3_t">Practice Your ICT</h3>
+                <p data-i18n="p3_p">Free browser-based practice workspace for HSC ICT students: live HTML, C programming, and number conversion.</p>
+              </div>
+              <div class="ptags"><span>HTML/CSS</span><span>C Compiler</span><span data-i18n="pt_conv">Base Converter</span></div>
+            </button>
+            <div class="pd"><div>
+              <div class="pi">
+                <p data-i18n="p3_d">Built so Class 11–12 ICT students can practice right in the browser, with no app to install.</p>
+                <ul class="f">
+                  <li data-i18n="p3_b1">Live HTML practice with instant preview</li>
+                  <li data-i18n="p3_b2">C programming practice on the website</li>
+                  <li data-i18n="p3_b3">Live number system conversion practice, including fractions</li>
+                </ul>
+                <a class="btn p has-arr" href="practice-ict.html" target="_blank" rel="noopener">
+                  <span data-i18n="p3_btn">Try Practice Site</span>
+                  <svg class="btn-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+            </div></div>
+          </article>
+
+          <article class="pr" id="project-hsc-2026-reception" data-cat="landing">
+            <button class="pshare" type="button" data-share="#project-hsc-2026-reception" data-tip="Copied!" aria-label="Copy share link for HSC 2026 Reception" title="Copy project link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+            <button class="ph" type="button" aria-expanded="false">
+              <div class="ph-top">
+                <div class="ph-left">
+                  <span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="cap"><path d="M24 11 4 21l20 10 20-10Z"/><path d="M12 26v8c5 5 19 5 24 0v-8"/></g><path d="M44 21v10"/><path class="tw" d="M40 7v6M37 10h6"/></svg></span>
+                  <span class="cat" data-i18n="p4_cat">Landing Page · BITC</span>
+                </div>
+                <span class="pl-wrap"><span class="pl-lbl" data-open-lbl="Close" data-close-lbl="Details">Details</span><span class="pl" aria-hidden="true"></span></span>
+              </div>
+              <div class="tx">
+                <h3 data-i18n="p4_t">HSC 2026 Reception</h3>
+                <p data-i18n="p4_p">Official event registration landing page designed for BITC’s reception of 2026 HSC graduates.</p>
+              </div>
+              <div class="ptags"><span data-i18n="pt_resp">Responsive Web</span><span data-i18n="pt_reg">Registration</span><span>BITC</span></div>
+            </button>
+            <div class="pd"><div>
+              <div class="pi">
+                <p data-i18n="p4_d">A landing page designed for Barisal Information Technology College (BITC) where students who passed HSC in 2026 can register for the reception program.</p>
+                <a class="btn p has-arr" href="https://www.hsc2026.bitc.ac.bd/" target="_blank" rel="noopener">
+                  <span data-i18n="p4_btn">Visit Landing Page</span>
+                  <svg class="btn-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+            </div></div>
+          </article>
+        </div>
+
+        <p class="proj-empty" id="projEmpty" hidden data-i18n="proj_empty">No matching projects found.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft-min">
+    <div class="wrap ft-row">
+      <div class="ft-left"><b data-i18n="ft_name">M Nasrullah Munim</b> · <span data-i18n="ft_role">Lecturer, Department of CSE, BITC · Barishal, Bangladesh</span></div>
+      <div class="ft-right" data-i18n="ft_copy">© 2026 M Nasrullah Munim (devbymunim). All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Roaming Bolt Mascot -->
+  <div id="bolt"><span id="bs" aria-hidden="true"></span><button class="bt" type="button" aria-label="Bolt the robot. Click for a fun fact"><span class="bb"><svg viewBox="0 0 40 50" aria-hidden="true">
+    <path class="an" d="M20 3v7" style="stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+    <circle class="an" cx="20" cy="3" r="2.8" style="fill:var(--warm)"/>
+    <rect x="6" y="10" width="28" height="19" rx="7" style="fill:var(--surface);stroke:var(--ink);stroke-width:2.4"/>
+    <circle class="ey" cx="14" cy="19.5" r="3" style="fill:var(--accent)"/>
+    <circle class="ey" cx="26" cy="19.5" r="3" style="fill:var(--accent)"/>
+    <rect x="11" y="31" width="18" height="9" rx="3" style="fill:var(--surface);stroke:var(--ink);stroke-width:2.4"/>
+    <path class="jt" d="M17 41l3 11 3-11z" style="fill:var(--warm)"/>
+    <path class="lg l1" d="M16 40v7" style="stroke:var(--ink);stroke-width:3;stroke-linecap:round"/>
+    <path class="lg l2" d="M24 40v7" style="stroke:var(--ink);stroke-width:3;stroke-linecap:round"/>
+  </svg></span></button></div>
+
+  <!-- Bolt OS Terminal -->
+  <button type="button" id="osb" aria-label="Open Bolt OS (Ctrl+K)" aria-haspopup="dialog"><span class="ol">Bolt OS<small data-i18n="os_tap">tap to explore</small></span><span class="oi" aria-hidden="true"><b>&gt;</b><u></u></span></button>
+  <div id="tm" hidden role="dialog" aria-modal="true" aria-label="Bolt OS Terminal">
+    <div class="tp">
+      <div class="th"><i></i><i></i><i></i><span>Bolt OS</span><button type="button" id="tx" aria-label="Close terminal">Esc</button></div>
+      <div id="to" aria-live="polite"></div>
+      <div id="hs" aria-label="Command suggestions"></div>
+      <div class="tr"><b>$</b><input id="ti" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"></div>
+    </div>
+  </div>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

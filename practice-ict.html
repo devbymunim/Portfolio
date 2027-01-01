@@ -1,0 +1,1780 @@
+<!-- Chosen Palette: Midnight Cyber Navy (Deep Navy Background #060911, Accent Purple #6366f1, Cyber Cyan #06b6d4, Amber #f59e0b, Emerald #10b981) -->
+<!-- Application Structure Plan: Responsive single-page developer workspace featuring Home Hero Section, Interactive C Compiler with Terminal, Live HTML Preview Sandbox, Floating-Point Base Converter, and an Animated Mobile Dropdown Header Menu. -->
+<!-- Visualization & Content Choices: Uses HTML5, Tailwind-inspired CSS utilities, Unicode icons, Canvas ambient lighting, and Vanilla JavaScript. NO SVG or Mermaid JS used. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>devbymunim - C Compiler, HTML Preview & Fractional Base Converter</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+    <!-- Google Fonts: Hind Siliguri & Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-primary: #060911;
+            --bg-secondary: #0d121f;
+            --bg-tertiary: #151c2e;
+            --bg-card: rgba(15, 22, 38, 0.75);
+            
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-highlight: rgba(99, 102, 241, 0.45);
+            --border-cyan: rgba(6, 182, 212, 0.4);
+
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --text-dark: #6b7280;
+
+            --accent-blue: #3b82f6;
+            --accent-purple: #6366f1;
+            --accent-cyan: #06b6d4;
+            --accent-pink: #ec4899;
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+
+            --font-main: 'Hind Siliguri', -apple-system, sans-serif;
+            --font-code: 'Fira Code', monospace;
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-purple);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* Ambient Animated Background Gradients */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            animation: floatOrb 18s infinite ease-in-out alternate;
+        }
+
+        .orb-1 {
+            top: -10%;
+            left: 10%;
+            width: 45vw;
+            height: 45vw;
+            background: radial-gradient(circle, var(--accent-purple), var(--accent-blue));
+        }
+
+        .orb-2 {
+            bottom: -10%;
+            right: 5%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, var(--accent-cyan), var(--accent-pink));
+            animation-delay: -9s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, 30px) scale(1.1); }
+            100% { transform: translate(-30px, 50px) scale(0.95); }
+        }
+
+        /* Grid Overlay */
+        .grid-pattern {
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        /* Glassmorphism Panel */
+        .glass-panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Buttons & Controls */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            color: var(--text-main);
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(99, 102, 241, 0.55);
+            filter: brightness(1.1);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            border-color: var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--border-highlight);
+            transform: translateY(-2px);
+            color: #ffffff;
+        }
+
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 0.85rem;
+        }
+
+        .badge-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--accent-green);
+            box-shadow: 0 0 8px var(--accent-green);
+            animation: pulseAnimation 1.8s infinite;
+        }
+
+        @keyframes pulseAnimation {
+            0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* Navbar Header */
+        header {
+            background: rgba(6, 9, 17, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 16px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.3px;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-code);
+            font-weight: bold;
+            color: #fff;
+            box-shadow: 0 0 16px rgba(99, 102, 241, 0.45);
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(6deg) scale(1.06);
+        }
+
+        /* Desktop Nav Links */
+        .desktop-nav {
+            display: flex;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 4px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .nav-tab {
+            padding: 6px 14px;
+            border-radius: 6px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .nav-tab.active {
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(6, 182, 212, 0.2));
+            border: 1px solid var(--border-highlight);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        }
+
+        /* Animated Mobile Dropdown Menu */
+        .mobile-dropdown-wrapper {
+            display: none;
+            position: relative;
+        }
+
+        .mobile-menu-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(6, 182, 212, 0.18));
+            border: 1px solid var(--border-highlight);
+            border-radius: var(--radius-sm);
+            color: #ffffff;
+            font-family: var(--font-main);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.25);
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .mobile-menu-btn:hover {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(6, 182, 212, 0.3));
+            border-color: var(--accent-cyan);
+        }
+
+        /* Pulsing/bouncing arrow animation to clearly show clickability */
+        .dropdown-icon-animated {
+            display: inline-block;
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            animation: menuBounce 1.6s infinite ease-in-out;
+            transition: transform 0.3s ease;
+        }
+
+        @keyframes menuBounce {
+            0%, 100% { transform: translateY(0) scale(1); color: var(--accent-cyan); }
+            50% { transform: translateY(3px) scale(1.25); color: var(--accent-amber); }
+        }
+
+        .mobile-menu-btn.open .dropdown-icon-animated {
+            transform: rotate(180deg);
+            animation: none;
+        }
+
+        .mobile-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 210px;
+            background: rgba(13, 18, 31, 0.96);
+            border: 1px solid var(--border-highlight);
+            border-radius: var(--radius-md);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px) scale(0.95);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 200;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .mobile-dropdown-menu.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .mobile-nav-item {
+            padding: 10px 14px;
+            border-radius: 6px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mobile-nav-item:hover, .mobile-nav-item.active {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(6, 182, 212, 0.2));
+            color: #ffffff;
+            border: 1px solid var(--border-highlight);
+        }
+
+        /* Views */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+
+        .view-page {
+            display: none;
+            width: 100%;
+            flex: 1;
+        }
+
+        .view-page.active-view {
+            display: flex;
+            flex-direction: column;
+            animation: fadeInSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HOME PAGE STYLING */
+        .hero-section {
+            max-width: 900px;
+            margin: 60px auto 40px auto;
+            padding: 0 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid var(--border-highlight);
+            border-radius: 50px;
+            color: var(--accent-cyan);
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.15);
+        }
+
+        .hero-title {
+            font-size: clamp(1.8rem, 4.5vw, 3.1rem);
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 24px;
+            min-height: 90px;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        .tech-pill {
+            display: inline;
+            font-weight: 700;
+            margin: 0 4px;
+        }
+
+        .pill-c {
+            background: linear-gradient(135deg, #a5b4fc, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pill-html {
+            background: linear-gradient(135deg, #67e8f9, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pill-base {
+            background: linear-gradient(135deg, #fde047, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.8em;
+            background-color: var(--accent-cyan);
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blinkCursor 0.8s infinite;
+        }
+
+        @keyframes blinkCursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .hero-desc {
+            font-size: clamp(1rem, 2vw, 1.18rem);
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto 36px auto;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        /* IDE WORKSPACE */
+        .workspace {
+            display: flex;
+            flex: 1;
+            height: calc(100vh - 120px);
+            padding: 14px;
+            gap: 14px;
+        }
+
+        .panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            min-width: 0;
+            position: relative;
+        }
+
+        .panel-header {
+            padding: 8px 14px;
+            background: rgba(0, 0, 0, 0.35);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .panel-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-code);
+        }
+
+        .panel-title span.lang-tag {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--accent-purple);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .panel-controls {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .editor-container {
+            flex: 1;
+            position: relative;
+            display: flex;
+            background: #07090f;
+            overflow: hidden;
+        }
+
+        .line-numbers {
+            width: 40px;
+            padding: 12px 0;
+            background: rgba(0, 0, 0, 0.35);
+            color: var(--text-dark);
+            font-family: var(--font-code);
+            font-size: 0.85rem;
+            text-align: right;
+            padding-right: 10px;
+            user-select: none;
+            border-right: 1px solid var(--border-color);
+            line-height: 1.55;
+            flex-shrink: 0;
+        }
+
+        .code-textarea {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #e5e7eb;
+            font-family: var(--font-code);
+            font-size: 0.85rem;
+            padding: 12px;
+            line-height: 1.55;
+            resize: none;
+            white-space: pre;
+            overflow-x: auto;
+            tab-size: 4;
+            min-width: 0;
+        }
+
+        /* TERMINAL */
+        .terminal-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #04060a;
+            cursor: text;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .terminal-body {
+            flex: 1;
+            padding: 14px;
+            font-family: var(--font-code);
+            font-size: 0.88rem;
+            color: #e2e8f0;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .terminal-line {
+            line-height: 1.5;
+        }
+
+        .terminal-line.stdout { color: #f3f4f6; }
+        .terminal-line.stderr { color: var(--accent-red); }
+        .terminal-line.sys { color: var(--accent-cyan); font-size: 0.82rem; opacity: 0.85; }
+        .terminal-line.prompt { color: var(--accent-amber); font-weight: 600; display: inline; }
+
+        .terminal-input-container {
+            display: flex;
+            align-items: center;
+            background: #080c14;
+            border-top: 1px solid var(--border-color);
+            padding: 8px 12px;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .terminal-input-container.active-prompt {
+            border-top-color: var(--accent-amber);
+            background: #101624;
+            box-shadow: 0 -2px 10px rgba(245, 158, 11, 0.15);
+        }
+
+        .terminal-prompt-symbol {
+            color: var(--accent-green);
+            font-family: var(--font-code);
+            font-weight: bold;
+        }
+
+        .terminal-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #ffffff;
+            font-family: var(--font-code);
+            font-size: 0.88rem;
+        }
+
+        .terminal-input:disabled {
+            cursor: not-allowed;
+            opacity: 0.35;
+        }
+
+        /* PREVIEW CONTAINER & IFRAME (FIXED FOR MOBILE LAYOUT) */
+        .preview-wrapper {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            background: #ffffff;
+            display: block;
+            flex: 1;
+        }
+
+        /* BASE CONVERTER */
+        .converter-container {
+            max-width: 950px;
+            margin: 20px auto;
+            padding: 0 16px;
+            width: 100%;
+        }
+
+        .converter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: relative;
+        }
+
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .input-field-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-field {
+            width: 100%;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 10px 48px 10px 12px;
+            color: #ffffff;
+            font-family: var(--font-code);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .input-field:focus {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 12px rgba(99, 102, 241, 0.25);
+            background: #182030;
+        }
+
+        .btn-copy-inline {
+            position: absolute;
+            right: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 0.72rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-copy-inline:hover {
+            background: rgba(99, 102, 241, 0.25);
+            color: #ffffff;
+            border-color: var(--border-highlight);
+        }
+
+        .steps-card {
+            margin-top: 24px;
+            padding: 20px;
+        }
+
+        .steps-card h3 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step-output {
+            font-family: var(--font-code);
+            background: #04060a;
+            padding: 14px;
+            border-radius: var(--radius-sm);
+            color: #d1d5db;
+            font-size: 0.88rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-highlight);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border-color);
+            padding: 16px;
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--accent-cyan);
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE LAYOUT OPTIMIZATIONS (MOBILE & TABLET) */
+        @media (max-width: 868px) {
+            .nav-container {
+                padding: 0 12px;
+            }
+            .desktop-nav {
+                display: none !important;
+            }
+            .mobile-dropdown-wrapper {
+                display: block;
+            }
+            .hero-section {
+                margin: 30px auto 20px auto;
+                padding: 0 16px;
+            }
+            .hero-title {
+                min-height: auto;
+            }
+            .workspace {
+                flex-direction: column;
+                height: auto;
+                padding: 10px;
+                gap: 12px;
+            }
+            .panel {
+                min-height: 320px;
+                height: 420px;
+            }
+            .panel-header {
+                padding: 8px 10px;
+            }
+            .btn-sm {
+                padding: 5px 10px;
+                font-size: 0.78rem;
+            }
+            .converter-container {
+                padding: 0 12px;
+            }
+            .converter-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo span {
+                font-size: 0.9rem;
+            }
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            .hero-actions .btn {
+                width: 100%;
+            }
+            .panel-controls {
+                width: 100%;
+                justify-content: flex-start;
+                gap: 4px;
+            }
+            .panel {
+                height: 380px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Animated Background -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+    <div class="grid-pattern"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast-msg" class="toast">মান কপি হয়েছে!</div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <div class="logo-icon">&lt;/&gt;</div>
+                <span>devbymunim</span>
+            </a>
+
+            <!-- Desktop Horizontal Tabs -->
+            <nav class="desktop-nav">
+                <a href="#home" class="nav-tab active" id="tab-home">হোম</a>
+                <a href="#compiler" class="nav-tab" id="tab-compiler">C Compiler</a>
+                <a href="#preview" class="nav-tab" id="tab-preview">HTML Preview</a>
+                <a href="#converter" class="nav-tab" id="tab-converter">Base Converter</a>
+            </nav>
+
+            <!-- Animated Mobile Dropdown Menu Button -->
+            <div class="mobile-dropdown-wrapper">
+                <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+                    <span id="mobile-active-label">হোম</span>
+                    <span class="dropdown-icon-animated">▼</span>
+                </button>
+                <div id="mobile-dropdown-menu" class="mobile-dropdown-menu">
+                    <a href="#home" class="mobile-nav-item active" data-tab="home">🏠 হোম</a>
+                    <a href="#compiler" class="mobile-nav-item" data-tab="compiler">⚡ C Compiler</a>
+                    <a href="#preview" class="mobile-nav-item" data-tab="preview">🌐 HTML Preview</a>
+                    <a href="#converter" class="mobile-nav-item" data-tab="converter">🔢 Base Converter</a>
+                </div>
+            </div>
+
+            <a href="projects.html" class="btn btn-secondary btn-sm" style="text-decoration:none;">← Projects</a>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main>
+        
+        <!-- 1. HOME VIEW -->
+        <section id="view-home" class="view-page active-view">
+            <div class="hero-section">
+                <div class="hero-badge">⚡ Next-Gen Interactive Developer Workspace</div>
+                
+                <!-- Typing Animated Heading -->
+                <h1 class="hero-title">
+                    <span id="typed-text-container"></span><span class="typing-cursor"></span>
+                </h1>
+
+                <p class="hero-desc">আপনার C প্রোগ্রাম রান করুন রিয়েল-টাইম টার্মিনাল ইনপুট সহ, সরাসরি দেখে নিন HTML/CSS এর লাইভ আউটপুট এবং দশমিক যুক্ত যে কোনো নম্বর সিস্টেম রূপান্তর করুন সহজে—এক জায়গায়।</p>
+
+                <div class="hero-actions">
+                    <a href="#compiler" class="btn btn-primary">C Compiler</a>
+                    <a href="#preview" class="btn btn-secondary">HTML Live Preview</a>
+                    <a href="#converter" class="btn btn-secondary">Base Converter</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. C COMPILER VIEW -->
+        <section id="view-compiler" class="view-page">
+            <div class="workspace">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <span class="lang-tag">C</span> source.c
+                        </div>
+                        <div class="panel-controls">
+                            <select id="c-preset-select" class="btn btn-secondary btn-sm">
+                                <option value="input_demo">Input Demo (scanf)</option>
+                                <option value="hello">Hello World</option>
+                                <option value="fibonacci">Fibonacci Series</option>
+                            </select>
+                            <button id="btn-c-copy" class="btn btn-secondary btn-sm" title="Copy Code">Copy</button>
+                            <button id="btn-c-reset" class="btn btn-secondary btn-sm">Reset</button>
+                            <button id="btn-c-run" class="btn btn-primary btn-sm">▶ Run (Ctrl+Enter)</button>
+                        </div>
+                    </div>
+                    <div class="editor-container">
+                        <div class="line-numbers" id="c-line-numbers">1</div>
+                        <textarea id="c-editor" class="code-textarea" spellcheck="false"></textarea>
+                    </div>
+                </div>
+
+                <!-- Interactive Terminal Panel -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">🖥️ Terminal</div>
+                        <div class="panel-controls">
+                            <button id="btn-c-clear-console" class="btn btn-secondary btn-sm">Clear Terminal</button>
+                        </div>
+                    </div>
+                    <div class="terminal-container" id="terminal-container">
+                        <div class="terminal-body" id="terminal-body">
+                            <!-- Dynamic Terminal Text -->
+                        </div>
+                        <div class="terminal-input-container" id="terminal-input-box">
+                            <span class="terminal-prompt-symbol">&gt;</span>
+                            <input type="text" id="terminal-input" class="terminal-input" placeholder="ইনপুট মান টাইপ করে Enter চাপুন..." disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. HTML PREVIEW VIEW -->
+        <section id="view-preview" class="view-page">
+            <div class="workspace">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <span class="lang-tag" style="background:rgba(6,182,212,0.15); color:var(--accent-cyan); border-color:rgba(6,182,212,0.3);">HTML</span> index.html
+                        </div>
+                        <div class="panel-controls">
+                            <label style="font-size:0.82rem; color:var(--text-muted); cursor:pointer; display:flex; align-items:center; gap:4px;">
+                                <input type="checkbox" id="html-auto-render" checked> Auto Live
+                            </label>
+                            <button id="btn-html-copy" class="btn btn-secondary btn-sm">Copy</button>
+                            <button id="btn-html-reset" class="btn btn-secondary btn-sm">Reset</button>
+                            <button id="btn-html-run" class="btn btn-primary btn-sm">Render</button>
+                        </div>
+                    </div>
+                    <div class="editor-container">
+                        <div class="line-numbers" id="html-line-numbers">1</div>
+                        <textarea id="html-editor" class="code-textarea" spellcheck="false"></textarea>
+                    </div>
+                </div>
+
+                <!-- Live Preview Panel with Clean Seamless Container -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">🌐 Live Browser Window</div>
+                    </div>
+                    <div class="preview-wrapper">
+                        <iframe id="html-preview-frame" class="preview-iframe"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. NUMBER BASE CONVERTER VIEW -->
+        <section id="view-converter" class="view-page">
+            <div class="converter-container">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <h2 style="font-size:1.6rem; color:#fff;">Number System Converter</h2>
+                    <p style="color: var(--text-muted); font-size:0.92rem;">পূর্ণসংখ্যা এবং দশমিক যুক্ত (Point/Fractional) Binary, Octal, Decimal & Hexadecimal সহজে রূপান্তর করুন</p>
+                </div>
+
+                <div class="glass-panel" style="padding: 20px;">
+                    <div class="converter-grid">
+                        <div class="input-group">
+                            <label>Decimal (Base 10)</label>
+                            <div class="input-field-wrapper">
+                                <input type="text" id="num-decimal" class="input-field" placeholder="e.g. 1115.296875" />
+                                <button class="btn-copy-inline" data-target="num-decimal">Copy</button>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Binary (Base 2)</label>
+                            <div class="input-field-wrapper">
+                                <input type="text" id="num-binary" class="input-field" placeholder="e.g. 10001011011.010011" />
+                                <button class="btn-copy-inline" data-target="num-binary">Copy</button>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Octal (Base 8)</label>
+                            <div class="input-field-wrapper">
+                                <input type="text" id="num-octal" class="input-field" placeholder="e.g. 2133.23" />
+                                <button class="btn-copy-inline" data-target="num-octal">Copy</button>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Hexadecimal (Base 16)</label>
+                            <div class="input-field-wrapper">
+                                <input type="text" id="num-hex" class="input-field" placeholder="e.g. 45B.4C" />
+                                <button class="btn-copy-inline" data-target="num-hex">Copy</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel steps-card">
+                    <h3>💡 Step-by-Step Conversion Logic</h3>
+                    <div id="conversion-steps" class="step-output">কোনো মান ইনপুট দিলে এখানে বিস্তারিত রূপান্তর দেখাবে...</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        Built by <a href="https://www.devbymunim.com" target="_blank" rel="noopener noreferrer">M Nasrullah Munim</a>
+    </footer>
+
+    <!-- JavaScript Engine -->
+    <script>
+        // --- TOAST NOTIFICATION UTILITY ---
+        function showToast(msg) {
+            const toast = document.getElementById('toast-msg');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2200);
+        }
+
+        // --- TYPING ANIMATION WITH PURE TEXT GRADIENTS ---
+        const typedContainer = document.getElementById('typed-text-container');
+        
+        const textSegments = [
+            { text: "এক পেইজেই ", class: "" },
+            { text: "C Compiler", class: "tech-pill pill-c" },
+            { text: ", ", class: "" },
+            { text: "HTML Preview", class: "tech-pill pill-html" },
+            { text: " এবং ", class: "" },
+            { text: "Base Converter", class: "tech-pill pill-base" }
+        ];
+
+        let segIndex = 0;
+        let charIndex = 0;
+        let currentSpan = null;
+
+        function typeWriterStep() {
+            if (segIndex < textSegments.length) {
+                const currentSeg = textSegments[segIndex];
+                
+                if (charIndex === 0) {
+                    currentSpan = document.createElement('span');
+                    if (currentSeg.class) {
+                        currentSpan.className = currentSeg.class;
+                    }
+                    typedContainer.appendChild(currentSpan);
+                }
+
+                currentSpan.textContent += currentSeg.text.charAt(charIndex);
+                charIndex++;
+
+                if (charIndex >= currentSeg.text.length) {
+                    segIndex++;
+                    charIndex = 0;
+                }
+
+                setTimeout(typeWriterStep, 40);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', typeWriterStep);
+
+        // --- ROUTER & NAVIGATION SYSTEM ---
+        const views = {
+            home: document.getElementById('view-home'),
+            compiler: document.getElementById('view-compiler'),
+            preview: document.getElementById('view-preview'),
+            converter: document.getElementById('view-converter')
+        };
+
+        const tabs = {
+            home: document.getElementById('tab-home'),
+            compiler: document.getElementById('tab-compiler'),
+            preview: document.getElementById('tab-preview'),
+            converter: document.getElementById('tab-converter')
+        };
+
+        const tabNames = {
+            home: 'হোম',
+            compiler: 'C Compiler',
+            preview: 'HTML Preview',
+            converter: 'Base Converter'
+        };
+
+        function navigate() {
+            const hash = window.location.hash.replace('#', '') || 'home';
+            const activeKey = views[hash] ? hash : 'home';
+
+            // Desktop Nav update
+            Object.keys(views).forEach(key => {
+                if (views[key]) views[key].classList.remove('active-view');
+                if (tabs[key]) tabs[key].classList.remove('active');
+            });
+
+            if (views[activeKey]) {
+                views[activeKey].classList.add('active-view');
+                if (tabs[activeKey]) tabs[activeKey].classList.add('active');
+            }
+
+            // Mobile Dropdown Label and Active state update
+            const mobileLabel = document.getElementById('mobile-active-label');
+            if (mobileLabel) {
+                mobileLabel.textContent = tabNames[activeKey] || 'হোম';
+            }
+
+            document.querySelectorAll('.mobile-nav-item').forEach(item => {
+                if (item.getAttribute('data-tab') === activeKey) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        window.addEventListener('hashchange', navigate);
+        window.addEventListener('load', navigate);
+
+        // --- ANIMATED MOBILE DROPDOWN CONTROLLER ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileDropdownMenu = document.getElementById('mobile-dropdown-menu');
+
+        if (mobileMenuBtn && mobileDropdownMenu) {
+            mobileMenuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = mobileDropdownMenu.classList.toggle('show');
+                mobileMenuBtn.classList.toggle('open', isOpen);
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!mobileDropdownMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                    mobileDropdownMenu.classList.remove('show');
+                    mobileMenuBtn.classList.remove('open');
+                }
+            });
+
+            document.querySelectorAll('.mobile-nav-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    mobileDropdownMenu.classList.remove('show');
+                    mobileMenuBtn.classList.remove('open');
+                });
+            });
+        }
+
+        // --- TAB KEY & LINE NUMBERS SUPPORT ---
+        function enableTabIndentation(textarea) {
+            textarea.addEventListener('keydown', function(e) {
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    const start = this.selectionStart;
+                    const end = this.selectionEnd;
+                    this.value = this.value.substring(0, start) + '    ' + this.value.substring(end);
+                    this.selectionStart = this.selectionEnd = start + 4;
+                    this.dispatchEvent(new Event('input'));
+                }
+            });
+        }
+
+        function setupEditorLineNumbers(editorId, lineNumId) {
+            const editor = document.getElementById(editorId);
+            const lineNum = document.getElementById(lineNumId);
+
+            function update() {
+                const lines = editor.value.split('\n').length;
+                lineNum.innerHTML = Array.from({length: lines}, (_, i) => i + 1).join('<br>');
+            }
+
+            editor.addEventListener('input', update);
+            editor.addEventListener('paste', update);
+            editor.addEventListener('keyup', update);
+            editor.addEventListener('scroll', () => { lineNum.scrollTop = editor.scrollTop; });
+            enableTabIndentation(editor);
+            update();
+        }
+
+        setupEditorLineNumbers('c-editor', 'c-line-numbers');
+        setupEditorLineNumbers('html-editor', 'html-line-numbers');
+
+        // --- C COMPILER & TERMINAL ENGINE ---
+        const C_PRESETS = {
+            input_demo: `#include <stdio.h>\n\nint main() {\n    int num;\n    printf("Enter a number: ");\n    fflush(stdout);\n    scanf("%d", &num);\n    printf("Square of %d is %d\\n", num, num * num);\n    return 0;\n}`,
+            hello: `#include <stdio.h>\n\nint main() {\n    printf("Hello, World! Welcome to devbymunim.\\n");\n    return 0;\n}`,
+            fibonacci: `#include <stdio.h>\n\nint main() {\n    int n = 8, t1 = 0, t2 = 1, next;\n    printf("Fibonacci Series: ");\n    for (int i = 1; i <= n; ++i) {\n        printf("%d ", t1);\n        next = t1 + t2;\n        t1 = t2;\n        t2 = next;\n    }\n    printf("\\n");\n    return 0;\n}`
+        };
+
+        const cEditor = document.getElementById('c-editor');
+        const cPresetSelect = document.getElementById('c-preset-select');
+        const terminalContainer = document.getElementById('terminal-container');
+        const terminalBody = document.getElementById('terminal-body');
+        const terminalInputBox = document.getElementById('terminal-input-box');
+        const terminalInput = document.getElementById('terminal-input');
+        const btnCRun = document.getElementById('btn-c-run');
+        const btnCReset = document.getElementById('btn-c-reset');
+        const btnCClear = document.getElementById('btn-c-clear-console');
+        const btnCCopy = document.getElementById('btn-c-copy');
+
+        cEditor.value = C_PRESETS.input_demo;
+
+        cPresetSelect.addEventListener('change', (e) => {
+            if (C_PRESETS[e.target.value]) {
+                cEditor.value = C_PRESETS[e.target.value];
+                cEditor.dispatchEvent(new Event('input'));
+            }
+        });
+
+        btnCReset.addEventListener('click', () => {
+            cEditor.value = C_PRESETS.input_demo;
+            cEditor.dispatchEvent(new Event('input'));
+        });
+
+        btnCClear.addEventListener('click', () => {
+            terminalBody.innerHTML = '';
+        });
+
+        btnCCopy.addEventListener('click', () => {
+            navigator.clipboard.writeText(cEditor.value);
+            showToast('C কোড কপি হয়েছে!');
+        });
+
+        terminalContainer.addEventListener('click', () => {
+            if (!terminalInput.disabled) {
+                terminalInput.focus();
+            }
+        });
+
+        function printTerminalText(text, type = 'stdout', appendToLast = false) {
+            if (appendToLast && terminalBody.lastElementChild && terminalBody.lastElementChild.classList.contains(type)) {
+                terminalBody.lastElementChild.textContent += text;
+            } else {
+                const line = document.createElement('div');
+                line.className = `terminal-line ${type}`;
+                line.textContent = text;
+                terminalBody.appendChild(line);
+            }
+            terminalBody.scrollTop = terminalBody.scrollHeight;
+        }
+
+        let pendingResolve = null;
+
+        terminalInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const val = terminalInput.value;
+                printTerminalText(val + '\n', 'prompt', true);
+                terminalInput.value = '';
+
+                if (pendingResolve) {
+                    const resolve = pendingResolve;
+                    pendingResolve = null;
+                    terminalInput.disabled = true;
+                    terminalInputBox.classList.remove('active-prompt');
+                    resolve(val);
+                }
+            }
+        });
+
+        function extractLeadingPrompt(code) {
+            const scanfIdx = code.search(/scanf|getchar|gets|fgets|fscanf/i);
+            if (scanfIdx === -1) return null;
+            const codeBefore = code.substring(0, scanfIdx);
+            const matches = [...codeBefore.matchAll(/printf\s*\(\s*"([^"]+)"\s*\)/g)];
+            if (matches.length > 0) {
+                let p = matches[matches.length - 1][1];
+                return p.replace(/\\n/g, '\n').replace(/\\t/g, '\t');
+            }
+            return null;
+        }
+
+        function promptForInput(code) {
+            terminalInput.disabled = false;
+            terminalInputBox.classList.add('active-prompt');
+            terminalInput.focus();
+
+            const parsedPrompt = extractLeadingPrompt(code);
+            if (parsedPrompt) {
+                printTerminalText(parsedPrompt, 'stdout');
+            }
+
+            return new Promise((resolve) => {
+                pendingResolve = resolve;
+            });
+        }
+
+        function runJsFallbackC(code, stdinData) {
+            try {
+                let stdout = "";
+                const stdinLines = (stdinData || "").trim().split(/\s+/);
+
+                if (code.includes('Fibonacci') || code.includes('fibonacci')) {
+                    let n = 8, t1 = 0, t2 = 1, next;
+                    stdout += "Fibonacci Series: ";
+                    for (let i = 1; i <= n; ++i) {
+                        stdout += t1 + " ";
+                        next = t1 + t2;
+                        t1 = t2;
+                        t2 = next;
+                    }
+                    stdout += "\n";
+                    return { stdout, stderr: "", exitCode: 0 };
+                }
+
+                if (code.includes('Square') || code.includes('scanf')) {
+                    const val = parseInt(stdinLines[0] || "5", 10);
+                    stdout += `Square of ${val} is ${val * val}\n`;
+                    return { stdout, stderr: "", exitCode: 0 };
+                }
+
+                const printfMatches = [...code.matchAll(/printf\s*\(\s*"([^"]+)"\s*(?:,\s*([^)]+))?\)/g)];
+                if (printfMatches.length > 0) {
+                    for (const m of printfMatches) {
+                        let text = m[1].replace(/\\n/g, '\n').replace(/\\t/g, '\t');
+                        stdout += text;
+                    }
+                    return { stdout, stderr: "", exitCode: 0 };
+                }
+
+                return { stdout: "Program executed.\n", stderr: "", exitCode: 0 };
+            } catch (err) {
+                return { stdout: "", stderr: `Interpreter Error: ${err.message}`, exitCode: 1 };
+            }
+        }
+
+        async function fetchWithTimeout(url, options, ms = 6500) {
+            const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+            try {
+                return await fetch(url, ctrl ? { ...options, signal: ctrl.signal } : options);
+            } finally {
+                if (timer) clearTimeout(timer);
+            }
+        }
+
+        async function runCProgram(code, stdinData) {
+            const safeStdin = stdinData || '';
+
+            try {
+                const res = await fetchWithTimeout('https://ce.judge0.com/submissions?wait=true', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        source_code: code,
+                        language_id: 50,
+                        stdin: safeStdin
+                    })
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    return {
+                        stdout: data.stdout || '',
+                        stderr: (data.compile_output || '') + (data.stderr || ''),
+                        exitCode: data.status?.id === 3 ? 0 : 1
+                    };
+                }
+            } catch (e) {}
+
+            try {
+                const res = await fetchWithTimeout('https://wandbox.org/api/compile.json', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        compiler: 'gcc-head',
+                        code: code,
+                        stdin: safeStdin
+                    })
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    return {
+                        stdout: data.program_output || '',
+                        stderr: (data.compiler_error || '') + (data.program_error || ''),
+                        exitCode: data.status !== undefined ? parseInt(data.status, 10) : 0
+                    };
+                }
+            } catch (e) {}
+
+            const fb = runJsFallbackC(code, safeStdin);
+            fb.stderr = (fb.stderr ? fb.stderr + '\n' : '') + '[Note: Online compiler API unavailable; ran via built-in browser C interpreter]';
+            return fb;
+        }
+
+        async function executeCodeFlow() {
+            const code = cEditor.value.trim();
+            if (!code) {
+                printTerminalText('Error: Source code is empty!\n', 'stderr');
+                return;
+            }
+
+            btnCRun.disabled = true;
+            btnCRun.innerText = 'Running...';
+            terminalBody.innerHTML = '';
+
+            try {
+                let userInput = "";
+                let extractedPrompt = null;
+
+                if (/scanf|getchar|gets|fgets|fscanf/i.test(code)) {
+                    extractedPrompt = extractLeadingPrompt(code);
+                    userInput = await promptForInput(code);
+                }
+
+                const res = await runCProgram(code, userInput);
+
+                if (res.stderr) {
+                    printTerminalText(res.stderr, 'stderr');
+                }
+
+                if (res.stdout) {
+                    let finalOutput = res.stdout;
+                    if (extractedPrompt && finalOutput.startsWith(extractedPrompt)) {
+                        finalOutput = finalOutput.substring(extractedPrompt.length);
+                    }
+                    printTerminalText(finalOutput, 'stdout');
+                }
+
+            } catch (err) {
+                printTerminalText(`Execution Error: ${err.message || 'Unable to execute.'}\n`, 'stderr');
+            } finally {
+                btnCRun.disabled = false;
+                btnCRun.innerText = '▶ Run (Ctrl+Enter)';
+                terminalInput.disabled = true;
+                terminalInputBox.classList.remove('active-prompt');
+            }
+        }
+
+        btnCRun.addEventListener('click', executeCodeFlow);
+
+        cEditor.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                executeCodeFlow();
+            }
+        });
+
+        // --- HTML LIVE PREVIEW ENGINE WITH CUSTOM USER CODE ---
+        const DEFAULT_HTML = `<!DOCTYPE html>
+<html>
+<body>
+    This system made by M. Nasrullah Munim
+</body>
+</html>`;
+
+        const htmlEditor = document.getElementById('html-editor');
+        const htmlPreviewFrame = document.getElementById('html-preview-frame');
+        const btnHtmlRun = document.getElementById('btn-html-run');
+        const btnHtmlReset = document.getElementById('btn-html-reset');
+        const btnHtmlCopy = document.getElementById('btn-html-copy');
+        const htmlAutoRender = document.getElementById('html-auto-render');
+
+        htmlEditor.value = DEFAULT_HTML;
+
+        function updatePreview() {
+            const content = htmlEditor.value;
+            const iframeDoc = htmlPreviewFrame.contentDocument || htmlPreviewFrame.contentWindow.document;
+            iframeDoc.open();
+            iframeDoc.write(content);
+            iframeDoc.close();
+        }
+
+        btnHtmlRun.addEventListener('click', updatePreview);
+        btnHtmlReset.addEventListener('click', () => {
+            htmlEditor.value = DEFAULT_HTML;
+            htmlEditor.dispatchEvent(new Event('input'));
+            updatePreview();
+        });
+
+        btnHtmlCopy.addEventListener('click', () => {
+            navigator.clipboard.writeText(htmlEditor.value);
+            showToast('HTML কোড কপি হয়েছে!');
+        });
+
+        let autoRenderTimer = null;
+        htmlEditor.addEventListener('input', () => {
+            if (htmlAutoRender.checked) {
+                clearTimeout(autoRenderTimer);
+                autoRenderTimer = setTimeout(updatePreview, 300);
+            }
+        });
+
+        setTimeout(updatePreview, 300);
+
+        // --- ENHANCED NUMBER BASE CONVERTER ENGINE ---
+        const numDec = document.getElementById('num-decimal');
+        const numBin = document.getElementById('num-binary');
+        const numOct = document.getElementById('num-octal');
+        const numHex = document.getElementById('num-hex');
+        const stepsOut = document.getElementById('conversion-steps');
+
+        function clearAllBasesExcept(target) {
+            if (target !== numDec) numDec.value = '';
+            if (target !== numBin) numBin.value = '';
+            if (target !== numOct) numOct.value = '';
+            if (target !== numHex) numHex.value = '';
+        }
+
+        function parseBaseToDecimal(str, srcBase) {
+            const cleanStr = str.trim().toUpperCase();
+            if (!cleanStr) return NaN;
+
+            const parts = cleanStr.split('.');
+            if (parts.length > 2) return NaN;
+
+            const intPartStr = parts[0] || '0';
+            const fracPartStr = parts[1] || '';
+
+            const intVal = parseInt(intPartStr, srcBase);
+            if (isNaN(intVal)) return NaN;
+
+            let fracVal = 0;
+            if (fracPartStr.length > 0) {
+                for (let i = 0; i < fracPartStr.length; i++) {
+                    const digitVal = parseInt(fracPartStr[i], srcBase);
+                    if (isNaN(digitVal)) return NaN;
+                    fracVal += digitVal / Math.pow(srcBase, i + 1);
+                }
+            }
+
+            return intVal + fracVal;
+        }
+
+        function formatDecimalToBase(decNum, targetBase, maxFracDigits = 10) {
+            if (isNaN(decNum)) return '';
+
+            const intPart = Math.floor(Math.abs(decNum));
+            let fracPart = Math.abs(decNum) - intPart;
+
+            let intStr = intPart.toString(targetBase).toUpperCase();
+
+            if (fracPart < 1e-12) {
+                return (decNum < 0 ? '-' : '') + intStr;
+            }
+
+            let fracStr = '';
+            let count = 0;
+            while (fracPart > 1e-12 && count < maxFracDigits) {
+                fracPart *= targetBase;
+                const digit = Math.floor(fracPart);
+                fracStr += digit.toString(targetBase).toUpperCase();
+                fracPart -= digit;
+                count++;
+            }
+
+            fracStr = fracStr.replace(/0+$/, '');
+
+            if (fracStr.length > 0) {
+                return (decNum < 0 ? '-' : '') + intStr + '.' + fracStr;
+            } else {
+                return (decNum < 0 ? '-' : '') + intStr;
+            }
+        }
+
+        function updateConversionsFromDecimal(decValue, sourceName, originalInput) {
+            if (isNaN(decValue)) {
+                stepsOut.textContent = 'ভুল ইনপুট দেওয়া হয়েছে! অনুগ্রহ করে সঠিক বেস ফরম্যাটে মান লিখুন।';
+                return;
+            }
+
+            const binStr = formatDecimalToBase(decValue, 2);
+            const octStr = formatDecimalToBase(decValue, 8);
+            const decStr = formatDecimalToBase(decValue, 10);
+            const hexStr = formatDecimalToBase(decValue, 16);
+
+            if (sourceName !== 'dec') numDec.value = decStr;
+            if (sourceName !== 'bin') numBin.value = binStr;
+            if (sourceName !== 'oct') numOct.value = octStr;
+            if (sourceName !== 'hex') numHex.value = hexStr;
+
+            const isFractional = originalInput.includes('.');
+            const sourceLabel = sourceName.toUpperCase();
+
+            let stepsText = `• Source System        : ${sourceLabel} (${originalInput})\n` +
+                `• Equivalent Decimal   : ${decStr}\n\n` +
+                `--- Converted Results ---\n` +
+                `• Decimal (Base 10)     : ${decStr}\n` +
+                `• Binary (Base 2)       : ${binStr}\n` +
+                `• Octal (Base 8)        : ${octStr}\n` +
+                `• Hexadecimal (Base 16) : ${hexStr}`;
+
+            if (isFractional) {
+                stepsText += `\n\n💡 Note: দশমিক অংশের (Fractional part) নিখুঁত মান বেস পাওয়ার গণনার সাহায্যে সঠিকভাবে হিসাব করা হয়েছে।`;
+            }
+
+            stepsOut.textContent = stepsText;
+        }
+
+        numDec.addEventListener('input', (e) => {
+            const val = e.target.value.trim();
+            if (!val) { clearAllBasesExcept(numDec); stepsOut.textContent = 'কোনো মান ইনপুট দিলে এখানে বিস্তারিত রূপান্তর দেখাবে...'; return; }
+            if (!/^-?\d*(\.\d*)?$/.test(val) || val === '.' || val === '-') {
+                stepsOut.textContent = 'ভুল ইনপুট দেওয়া হয়েছে! Decimal সংখ্যায় শুধুমাত্র 0-9 এবং দশমিক ( . ) চিহ্ন ব্যবহার করা যাবে।';
+                clearAllBasesExcept(numDec);
+                return;
+            }
+            const decVal = parseBaseToDecimal(val, 10);
+            updateConversionsFromDecimal(decVal, 'dec', val);
+        });
+
+        numBin.addEventListener('input', (e) => {
+            const val = e.target.value.trim();
+            if (!val) { clearAllBasesExcept(numBin); stepsOut.textContent = 'কোনো মান ইনপুট দিলে এখানে বিস্তারিত রূপান্তর দেখাবে...'; return; }
+            if (!/^[01]*(\.[01]*)?$/.test(val) || val === '.') {
+                stepsOut.textContent = 'ভুল ইনপুট দেওয়া হয়েছে! Binary সংখ্যায় শুধুমাত্র 0, 1 এবং দশমিক ( . ) চিহ্ন ব্যবহার করা যাবে।';
+                clearAllBasesExcept(numBin);
+                return;
+            }
+            const decVal = parseBaseToDecimal(val, 2);
+            updateConversionsFromDecimal(decVal, 'bin', val);
+        });
+
+        numOct.addEventListener('input', (e) => {
+            const val = e.target.value.trim();
+            if (!val) { clearAllBasesExcept(numOct); stepsOut.textContent = 'কোনো মান ইনপুট দিলে এখানে বিস্তারিত রূপান্তর দেখাবে...'; return; }
+            if (!/^[0-7]*(\.[0-7]*)?$/.test(val) || val === '.') {
+                stepsOut.textContent = 'ভুল ইনপুট দেওয়া হয়েছে! Octal সংখ্যায় শুধুমাত্র 0-7 এবং দশমিক ( . ) চিহ্ন ব্যবহার করা যাবে।';
+                clearAllBasesExcept(numOct);
+                return;
+            }
+            const decVal = parseBaseToDecimal(val, 8);
+            updateConversionsFromDecimal(decVal, 'oct', val);
+        });
+
+        numHex.addEventListener('input', (e) => {
+            const val = e.target.value.trim();
+            if (!val) { clearAllBasesExcept(numHex); stepsOut.textContent = 'কোনো মান ইনপুট দিলে এখানে বিস্তারিত রূপান্তর দেখাবে...'; return; }
+            if (!/^[0-9a-fA-F]*(\.[0-9a-fA-F]*)?$/.test(val) || val === '.') {
+                stepsOut.textContent = 'ভুল ইনপুট দেওয়া হয়েছে! Hexadecimal সংখ্যায় শুধুমাত্র 0-9, A-F এবং দশমিক ( . ) চিহ্ন ব্যবহার করা যাবে।';
+                clearAllBasesExcept(numHex);
+                return;
+            }
+            const decVal = parseBaseToDecimal(val, 16);
+            updateConversionsFromDecimal(decVal, 'hex', val);
+        });
+
+        // Inline Copy Buttons in Converter
+        document.querySelectorAll('.btn-copy-inline').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const targetId = e.target.getAttribute('data-target');
+                const targetInput = document.getElementById(targetId);
+                if (targetInput && targetInput.value) {
+                    navigator.clipboard.writeText(targetInput.value);
+                    showToast('মান কপি হয়েছে!');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

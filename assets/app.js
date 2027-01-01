@@ -173,10 +173,10 @@
      2. 3-Mode Theme System: Apple Liquid Glass (Default) | Light | Dark
      ======================================================================== */
   var VALID_THEMES = ['glass', 'light', 'dark'];
-  var THEME_COLORS = { glass: '#DDE8F2', light: '#F4F6F4', dark: '#070E17' };
+  var THEME_COLORS = { glass: '#C9E2FA', light: '#F4F6F4', dark: '#070E17' };
   var CUR_THEME = 'glass';
   try {
-    var savedTh = localStorage.getItem('th');
+    var savedTh = sessionStorage.getItem('munim_theme_session');
     if (VALID_THEMES.indexOf(savedTh) >= 0) CUR_THEME = savedTh;
   } catch (e) {}
 
@@ -189,7 +189,7 @@
     $$('.tbtn[data-set-theme]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-set-theme') === theme ? 'true' : 'false');
     });
-    try { localStorage.setItem('th', theme); } catch (e) {}
+    try { sessionStorage.setItem('munim_theme_session', theme); } catch (e) {}
     if (!silent && window._boltSayTheme) window._boltSayTheme(theme);
   }
 
@@ -352,7 +352,11 @@
     });
     ul.addEventListener('mouseleave', function () { mv(cur()); });
     new MutationObserver(function () { mv(cur()); }).observe(ul, { attributes: true, subtree: true, attributeFilter: ['aria-current'] });
-    window.addEventListener('resize', function () { mv(cur()); });
+    window.addEventListener('resize', function () {
+      nav.classList.remove('open');
+      if (tb) tb.setAttribute('aria-expanded', 'false');
+      mv(cur());
+    });
     mv(cur());
 
     if (tb) {

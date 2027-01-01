@@ -1,0 +1,63 @@
+# M Nasrullah Munim (devbymunim)
+
+> Official profile of M Nasrullah Munim (known online as **devbymunim**), Lecturer in the Department of Computer Science and Engineering (CSE) at Barisal Information Technology College (BITC), Barishal, Bangladesh. He is a CSE graduate, ICT & programming educator, Arduino/IoT developer, graphic designer, IT support specialist, digital strategist, and AI productivity practitioner.
+
+## Identity & Quick Facts
+- **Full Name:** M Nasrullah Munim
+- **Handle / Brand:** devbymunim
+- **Website:** https://devbymunim.com/
+- **Current Role:** Lecturer, Department of Computer Science and Engineering (CSE), Barisal Information Technology College (BITC)
+- **Location:** Barishal, Bangladesh
+- **Languages:** Bangla (Native), English (Reading, Writing & Speaking)
+- **Email:** devbymunim@gmail.com
+- **WhatsApp:** https://wa.me/8801763265248
+- **GitHub:** https://github.com/devbymunim
+- **LinkedIn:** https://linkedin.com/in/devbymunim
+- **Facebook:** https://facebook.com/devbymunim
+- **Instagram:** https://instagram.com/devbymunim
+
+## Education
+- **B.Sc. in Computer Science & Engineering (CSE)** — Graduated under National University, Bangladesh (Session 2020–2021)
+- **HSC** — Barishal Government Model School & College (2020)
+- **SSC** — Patuakhali Residential School and College (2018)
+
+## Professional Experience
+1. **Lecturer, Department of Computer Science and Engineering — Barisal Information Technology College (BITC)** (Current Role, Barishal)
+   - Delivers university-level CSE lectures and practical lab sessions.
+   - Guides students in core programming, ICT fundamentals, and applied problem-solving.
+   - Mentors student projects, workshops, and departmental technical initiatives.
+2. **Social Media & Online Stock Management Executive — A1 Gadgets** (Jan 2024 – Present, Barishal)
+   - Manages online stock, product inventory, IMEI records, and product listings.
+   - Runs Facebook and Instagram channels and handles online customer communication and sales engagement.
+   - Designs product visuals, posters, and social creatives using Adobe Photoshop and Illustrator.
+   - Supports hardware/software troubleshooting and technical operations.
+3. **ICT & Programming Instructor** (2023 – Present, Barishal)
+   - Teaches structured HSC ICT and programming fundamentals with hands-on practical examples.
+   - Conducted a C Programming Workshop at Barisal Information Technology College (BITC) in March 2026.
+
+## Campus Leadership & Achievements
+- President, BITC Programming Club (2025)
+- Led the BITC Volunteer Team for 3 years (2024, 2025, 2026)
+- Organized 2 programming contests at BITC
+- Class Representative, CSE Department, for 5 semesters (1st to 5th semester)
+
+## Core Capabilities & Skills
+- **Programming & Web:** C, Python, HTML, CSS, JavaScript, Web Development
+- **IoT & Electronics:** Arduino UNO, Ultrasonic/Flame/Water Sensors, Embedded Systems, Prototyping
+- **IT Support:** OS Deployment & Recovery, System Diagnostics, Hardware Assembly, Peripheral & Driver Setup
+- **Networking & Security:** LAN Setup, Router Configuration, Basic Cybersecurity, Social Media Security
+- **Design & Productivity:** Adobe Photoshop, Adobe Illustrator, Google Workspace, Microsoft Office Training
+- **Artificial Intelligence:** AI Tools, AI-Powered Productivity, Content Creation, Research & Automation
+- **Social Media & Digital Strategy:** Content Strategy, Campaigns, Brand Growth, Customer Communication
+- **Teaching & Soft Skills:** CSE Lecturing, HSC ICT Instruction, Student Mentoring, Leadership, Problem Solving
+
+## Featured Projects
+- **Smart Blind Stick** (https://devbymunim.com/projects.html#project-smart-blind-stick): Arduino UNO assistive cane using ultrasonic and water sensors with live audio and vibration alerts plus emergency help request.
+- **Fire Fighting Robo Car** (https://devbymunim.com/projects.html#project-fire-fighting-robo-car): Autonomous Arduino robot car with flame sensor and onboard water pump that detects fire, navigates toward it, and extinguishes it.
+- **Practice Your ICT** (https://devbymunim.com/practice-ict.html): Free browser-based workspace for HSC (Class 11–12) ICT students with live HTML preview, C compiler & terminal, and fractional number system base converter.
+- **HSC 2026 Reception** (https://www.hsc2026.bitc.ac.bd/): Responsive event registration landing page built for BITC's reception of 2026 HSC graduates.
+
+## Key Pages
+- [Home / Portfolio](https://devbymunim.com/): Complete bilingual (English/Bangla) portfolio overview.
+- [Projects Archive & Live Demos](https://devbymunim.com/projects.html): Interactive project catalog with live Smart Blind Stick and Fire Fighting Robo Car simulations.
+- [Practice Your ICT App](https://devbymunim.com/practice-ict.html): Standalone HSC ICT coding and base conversion lab.

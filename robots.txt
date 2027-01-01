@@ -1,0 +1,33 @@
+User-agent: *
+Allow: /
+
+# AI & Search Engine Crawlers explicitly welcomed
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://devbymunim.com/sitemap.xml
+# AI / LLM structured profile summary: https://devbymunim.com/llms.txt
